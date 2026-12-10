@@ -155,7 +155,9 @@ Puis **`F10`** → *Yes* : sauvegarde et redémarre. Le premier démarrage aprè
 ☐ **Chipset AMD** : même page, section chipsets AM5
 ☐ Windows Update jusqu'à « à jour »
 
-Puis, **PowerShell en admin**, tout le reste en une fois :
+> 💻 **Les deux lignes ci-dessus sont pour le futur PC AMD.** Sur le laptop actuel (GPU Intel/NVIDIA), ne s'appliquent pas.
+
+Puis, **PowerShell en admin**, tout le reste en une fois — cette liste installe sur le **PC neuf**, elle reste complète même si tu as déjà certains de ces outils sur le laptop :
 
 ```powershell
 winget install --id Microsoft.PowerShell; winget install --id Microsoft.WindowsTerminal
@@ -168,6 +170,45 @@ winget install --id Google.Chrome; winget install --id 7zip.7zip
 > `uv` gère Python et ses versions : `uv python install 3.12`. Pas besoin d'installer Python à part.
 
 ☐ Claude Code : `npm install -g @anthropic-ai/claude-code`
+
+### Outils du laptop à reproduire sur le PC neuf
+
+Repérés sur le laptop le 10/12/2026 — pas encore dans la liste ci-dessus, mais utilisés au quotidien :
+
+```powershell
+winget install --id GitHub.cli; winget install --id GitHub.GitHubDesktop
+winget install --id Postman.Postman; winget install --id AgileBits.1Password
+winget install --id Bitwarden.Bitwarden; winget install --id Obsidian.Obsidian
+winget install --id Insecure.Nmap; winget install --id WiresharkFoundation.Wireshark
+winget install --id PortSwigger.BurpSuite.Community
+winget install --id Hashicorp.Vagrant; winget install --id MiKTeX.MiKTeX
+winget install --id Gyan.FFmpeg; winget install --id GnuPG.GnuPG
+winget install --id Graphviz.Graphviz; winget install --id BurntSushi.ripgrep.MSVC
+winget install --id Microsoft.VisualStudio.2022.BuildTools
+winget install --id OpenVPNTechnologies.OpenVPNConnect
+```
+
+☐ **Caido** et ☐ **GlobalProtect** : pas de paquet winget, installeur manuel (sites des éditeurs)
+☐ **VirtualBox** : pas nécessaire — [étape 5](#étape-5--vmware-workstation--réseau-du-lab) choisit VMware Workstation à la place
+
+> Nmap, Wireshark, Burp Suite tournaient jusqu'ici dans la Kali ([étape 6](#étape-6--template-kali--clones-par-mission)). Les avoir aussi en natif sur Windows sert pour les missions où la cible n'est pas sur le LAN segment isolé (ex. test externe via le VPN du client, [étape 19.3](#193-le-vpn-du-client-ou-un-vpn-commercial)).
+
+Navigateurs, communication et utilitaires, aussi présents sur le laptop :
+
+```powershell
+winget install --id Brave.Brave; winget install --id Opera.Opera
+winget install --id Mozilla.Firefox.DeveloperEdition
+winget install --id Discord.Discord; winget install --id OpenWhisperSystems.Signal
+winget install --id Telegram.TelegramDesktop; winget install --id SlackTechnologies.Slack
+winget install --id Zoom.Zoom.EXE; winget install --id Mozilla.Thunderbird
+winget install --id Notion.Notion; winget install --id VideoLAN.VLC
+winget install --id ShareX.ShareX; winget install --id Microsoft.PowerToys
+winget install --id Notepad++.Notepad++
+```
+
+☐ **Android Studio**, **Genymotion**, **BlueStacks** : seulement si tu testes des applis mobiles — `winget install --id Google.AndroidStudio` / `--id Genymobile.Genymotion` / `--id BlueStack.BlueStacks`
+
+> WhatsApp, Messenger, Snapchat et les lanceurs de jeux (Battle.net, EA app) sont restés volontairement hors de cette liste : apps personnelles, à réinstaller depuis le Microsoft Store ou leur site au besoin, sans rapport avec le poste de dev/pentest/IA.
 
 ---
 
